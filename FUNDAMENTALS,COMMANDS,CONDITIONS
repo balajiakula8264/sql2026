@@ -1,1 +1,223 @@
+=========================================================================================================================================================================================================================
+SQL FUNDAMENTALS(PHASE-1)
+=========================================================================================================================================================================================================================
+
+WHAT IS SQL?
+STRUCTURED QUERY LANGUAGE.
+IT IS USED TO COMMUNICATE WITH DATABASE,AND WE USE SQL TO STORE,RETRIVE,UPDATE AND DELETE THE DATA FROM DATABASE.
+THE MAIN PURPOSE OF SQL IS MANAGE DATA INSIDE A DATABASE EASILY AND EFFICIENTLY.
+
+DATATYPES: IT IS USED TO TELL WHAT KIND OF DATA IS STORED IN DATABASE COLUMN.
+INT-WHOLE NUMBERS(20,301)
+VARCHAR - TEXT
+FLOAT - DECIMALS(1.2 1.3)
+DATE - DATE
+DECIMALS - EXACT DECIMAL VALUES(22000.30)
+BOOELAN - TRUE OR FALSE. 
+
+DATABASE: DATABASE IS COLLECTION OF DATA,IT IS USED TO STORE,MANAGE AND RETRIEW INFORMATIN EASILY.
+TABLE: TABLE IS A STRUCTURE INSIDE DATABASE TO STORE ROWS AND COLUMNS.
+ROWS: ROWS IS TO STROE COMPLETE RECORD IN A TABLE.
+COLUMN:COLUMN IS TO STORE PARTICULAR TYPE OF INFORMATION IN A TABLE.
+
+
+=========================================================================================================================================================================================================================
+SQL COMMANDS(PHASE-2)
+=========================================================================================================================================================================================================================
+
+SQL COMMANDS IS USED TO COMMUNICATE WITH DATABSE AND PERFORM DIFFFERENT OPERATIONS LIKE CREATING,INSERTING,DELETING AND UPDATING THE DATA.
+
+CREATE : DDL COMMAND IT IS USED TO CREATE A NEW DATABASE AND TABLES TO STORE AND MANAGING THE DATA.
+
+INSERT : DML COMMAND IT IS USED TO ADD NEW RECORDS OR ROWS IN EXISTING TABLE.
+
+SELECT :DQL COMMAND IT IS USED TO DISPLAY ALL RECORDS FROM EXISTING TABLE.
+
+UPDATE : DML COMMAND IT IS USED TO MODIFY OR CHANGE EXISTING RECORDS BASED ON SPECIFIC COMMANDS.
+
+DELETE : IT IS USED TO REMOVE SPECIFIC OR ALL RECORDS FROM TABLE WITHOUT REMOVING ITS STRUCTURE.
+
+DROP : IT IS USED TO COMPLTELY REMOVE A TABLE OR DATABASE ALONG WITH DATA AND STRUCTURE.
+
+TRUNCATE : IT IS USED TO REMOVE ALL RECORD FROM A TABLE WHILE KEEPING ITS STRUCTURE.
+
+ALTER : IT IS USED TO CHANGE THE STRUCTURE OF EXISTING TABLE OF AN EXISTING AND MODIFYING THE DATE.
+=========================================================================================================================================================================================================================
+SQL CONDITIONS
+=========================================================================================================================================================================================================================
+
+WHERE : WHERE IS USED TO FILTER THE RECORDS FROM A TABLE BASED ON SPECIFIC CONDITION AND DISPLAY ONLY MATCHING RECORDS.
+
+AND : AND IS USED TO FETCH RECORDS ONLY WHEN ALL SPECIFIED CONDITIONS ARE TRUE.
+
+OR : OR IS USED TO FETCH RECORDS WHEN ATLEAST ONE SPECIFIC CONDITION IS TRUE.
+
+NOT : NOT IS USED TO FETCH RECORDS THAT DONOT MATCH THE SPECIFIC CONDITION.
+
+IN : IN IS USED TO FETCH RECORDS THAT MATCH ANY VALUES FROM A SPECIFIED LIST.
+
+BETWEEN : IT IS USED TO FETCH RECORDS WITHIN SPECIFIED RANGE OF VALUES INCLIDING BOTH STARTING AND ENDING VALUES.
+
+LIKE : IT IS USED FOR SEARCH FOR RECORDS BASED ON SPECIFIC PATTERN IN A COLUMN.
+
+ORDER BY: IT IS USED TO SORT ASCENDING TO DESCENDING BASED ON ONE OR MORE COLUMN.
+
+
+=========================================================================================================================================================================================================================
+PRACTICE ON WORKBENCH
+=========================================================================================================================================================================================================================
+SQL COMMANDS
+=========================================================================================================================================================================================================================
+#STEP:1 CREATE DATABASE
+CREATE DATABASE HCL_db;
+
+#STEP:2 SELECT DATABSE 
+USE HCL_db;
+
+#STEP:3 CREATE TABLE
+CREATE TABLE employees (
+emp_id INT,
+emp_name VARCHAR(30),
+age INT,
+salary DECIMAL(10,2),
+department Varchar(30)
+);
+
+#STEP:4 INSERT RECORDS
+INSERT INTO employees VALUES
+(101,'BALAJI AKULA',23,25000,'FULL STACK DEVELOPER'),
+(102,'SATHISH KUMAR AKULA',25,30000,'QUALITY TESTING'),
+(103,'AMARENDRA BONAM',19,20000,'CHARTED ACCOUNTANT'),
+(104,'TEJASREE BONAM',20,22000,'JAVA DEVELOPER');
+
+#STEP:5 DIAPLAY ALL RECORDS
+SELECT * FROM employees;
+
+
+SET SQL_SAFE_UPDATES = 0;
+
+#UPDATE SALARIES
+UPDATE employees
+SET salary = 24000
+WHERE emp_id = 104;
+
+#DELETE EMPLOYEE RECORD
+DELETE FROM employees
+WHERE emp_id = 104;
+
+# ADD EMAILS
+ALTER TABLE employees
+ADD email varchar(100);
+
+UPDATE employees
+SET email = 'balajiakula@gmail.com'
+where emp_id = 101;
+
+UPDATE employees
+SET email = 'sathishkumar@gmail.com'
+where emp_id = 102;
+
+UPDATE employees
+SET email = 'amarendrabonam@gmail.com'
+where emp_id = 103;
+
+select * from employees;
+
+INSERT into employees values
+(101,'TEJASRI',20,22500,'JAVADEVELOPER','tejasribonam@gmail.com');
+
+update employees
+SET emp_id = 104
+where emp_name = 'TEJASRI';
+
+ALTER TABLE employees
+ADD joining_date date;
+
+update employees
+SET joining_date = '2023-11-26'
+where emp_id = 101;
+
+UPDATE employees
+SET joining_date = '2022-10-12'
+where emp_id = 102;
+
+update employees
+SET joining_date = '2025-12-02'
+where emp_id = 103;
+
+update employees
+SET joining_date = '2026-01-06'
+where emp_id = 104;
+
+
+SELECT *  FROM employees;
+
+UPDATE employees
+SET age = CASE
+WHEN emp_id = 101 then 24
+when emp_id = 102 then 26
+when emp_id = 103 then 20
+when emp_id = 104 then 21
+END 
+where emp_id in (101,102,103,104);
+
+#delete 
+delete from  employees
+where age = 21;
+
+#DROP
+alter table employees
+DROP column joining_date;
+
+alter table employees
+drop column email;
+
+select * from employees;
+
+#-----------------------------------------------------------------------
+=========================================================================================================================================================================================================================
+#SQL CONDITONS
+=========================================================================================================================================================================================================================
+
+
+USE  HCL_db;
+#WHERE : IT USED TO FILTER THE RECORDS BASED ON SPECIFIED CONDITION.
+
+SELECT * FROM employees
+WHERE emp_id = 102;
+
+#AND : IT IS USED TO FETCH RECORDS ONLY WHEN SPECIFIED CONDITIONS ARE TRUE.
+
+SELECT * FROM employees
+where age > 20 AND salary >20000;
+
+#OR = OR IS USED TO FETCH RECORDS ONLY WHEN ALTEAST ONE CONDTION IS TRUE.
+
+SELECT * FROM employees
+where department = 'java developer' or department = 'QUALITY TESTING';
+
+#NOT : IT IS USED TO FETCH RECORDS THAT DONOT MATCH THAT CONDITION.
+
+SELECT * FROM employees
+WHERE NOT department  = 'FULL STACK DEVELOPER';
+
+#IN : IT IS USED TO FETCH RECORDS THAT MATCH ANY VALUES IN SPECIFIED CONDITION.
+
+SELECT * FROM employees
+where age in(20,21,22,23,24,25);
+
+#BETWEEN : IT IS USED TO FETCH RECORDS WHITHIN SPECIFIED RANGE OF VALUES INCLIDING BOTH STARTING AND ENDLING VALUES.
+
+SELECT * FROM employees
+where age between 20 and 25;
+
+#LIKE : IT IS USED FOR SEARCH FOR RECORDS BASED ON SPECIFIC PATTERNS.
+
+SELECT * FROM employees
+where emp_name like 'S%';
+
+#ORDER BY: IT IS USED TO MAKE ASCENDING TO DESCENDING ORDER.
+SELECT * FROM employees
+order by salary desc;
+
 
