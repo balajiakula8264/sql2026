@@ -1,0 +1,43 @@
+#GROUPING DATA
+
+CREATE DATABASE company_db;
+
+USE company_db;
+
+CREATE TABLE employees (
+    emp_id INT,
+    emp_name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT
+);
+INSERT INTO employees VALUES
+(101, 'Ravi', 'IT', 30000),
+(102, 'Kiran', 'HR', 25000),
+(103, 'Arun', 'IT', 35000),
+(104, 'Suresh', 'HR', 28000),
+(105, 'Manoj', 'IT', 40000);
+
+SELECT * FROM employees;
+
+
+GROUP BY:
+IT IS USED TO GROUP SIMILAR RECORDS TOGETHER IN A TABLE AND MAINLY USED TO CALCULATE TOTAL,AVG AND SUM.
+
+SELECT  department, COUNT(*)
+FROM employees
+GROUP BY department;
+
+HAVING:
+IT IS USED TO FILTER GROUPED RECORDS BASED ON CONDITI0N. MAINLY USE GROUPBY CLAUSE TO DISPLAY ONLY THE GROUPS THTA MATCH THE GIVEN CONDITION.
+
+SELECT department, count(*)
+FROM employees
+GROUP BY department
+having count(*) > 2;
+
+DISTINCT:
+IT REMOVE DUPLICATE VALUES AND DISPLAY ONLY UNIQUE VALUES.
+
+SELECT DISTINCT department
+from employees;
+
